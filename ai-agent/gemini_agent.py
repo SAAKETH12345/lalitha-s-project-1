@@ -1,3 +1,9 @@
+"""
+Copyright (c) 2026 Gandikota Lalitha Subramanyam.
+All rights reserved.
+This software is the intellectual property of the author.
+"""
+
 #!/usr/bin/env python3
 import os
 import sys
@@ -5,6 +11,7 @@ import re
 import argparse
 import subprocess
 from dotenv import load_dotenv
+print("Copyright (c) 2026 Gandikota Lalitha Subramanyam. All rights reserved.")
 
 # Resolve project root and set up environment loading
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -65,34 +72,34 @@ def generate_mock_loan_request(crunch_day, crunch_shortfall):
     if rounded_loan < 1000:
         rounded_loan = 1000
 
-    return f"""Subject: Urgent Short-Term Micro-Loan Request - [Company Name]
+    return f"""Subject: Short-Term Micro-Loan Request for Working Capital Support - [Company Name]
 
-Dear DBS Bank Commercial Lending Team,
+Dear [Bank Name] Loans Committee,
 
 On behalf of [Company Name], I am writing to request a short-term micro-loan of ${rounded_loan:,.2f} to cover a temporary working capital gap.
 
-Our financial forecasting tool, QuantumCash, has analyzed our ledger and predicted a temporary cash flow crunch. Specifically:
+Our financial forecasting tool, QuantumCash, has analyzed our ledger and predicted a temporary cash flow crunch. We have attached our 7-day cash flow forecast as proof of fiscal responsibility. Specifically:
 - Shortfall Date: {crunch_day or "[Shortfall Date]"}
 - Forecasted Shortfall: ${crunch_shortfall or "[Shortfall Amount]"}
 
-This shortage is a temporary timing mismatch rather than an operational deficit. Based on our historical ledger:
-1. Short-Term Outflow: The crunch is triggered by upcoming critical outflows (such as periodic payroll and/or supplier restocking invoices) which temporarily exceed our immediate reserves.
-2. Revenue Recovery: Our business generates reliable recurring sales. Immediately following this mismatch, our daily customer inflows are projected to restore our cash balance to a healthy positive range.
+This shortage is a temporary timing mismatch between our periodic payroll/supplier outflows and daily sales inflows, rather than an operational deficit. Based on our historical ledger:
+1. Outflow Timing: The liquidity gap is triggered by upcoming critical outflows (such as payroll and/or supplier restocking invoices) which temporarily exceed our immediate reserves.
+2. Inflow Recovery: Our business generates reliable recurring sales. Immediately following this mismatch, our daily customer inflows are projected to restore our cash balance to a healthy positive range.
 
-We request a micro-loan of ${rounded_loan:,.2f} to maintain operational liquidity during this timing gap. We anticipate repaying the balance within 30 days as sales revenue clears. We are happy to share our ledger records and full 7-day forecast report for your evaluation.
+We request a micro-loan of ${rounded_loan:,.2f} to maintain operational liquidity during this timing gap. We anticipate repaying the balance within 30 days as sales revenue clears.
 
 Thank you for your consideration.
 
 Sincerely,
 
-[Your Name]
-Virtual Treasurer / Finance lead
+[Authorized Representative Name]
+[Title]
 [Company Name]
 [Contact Information]"""
 
 def generate_loan_request(report_text, crunch_day, crunch_shortfall):
     """
-    Uses the Gemini API to generate a professional micro-loan request to DBS Bank.
+    Uses the Gemini API to generate a professional micro-loan request.
     """
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -122,16 +129,18 @@ Here is the complete cash flow forecast report from our core engine:
 --------------------------------------------------------------------------------
 
 Your task:
-Draft a professional, persuasive, and clear micro-loan request letter/email to DBS Bank to cover this short-term gap.
+Draft a professional, persuasive, data-driven, and clear micro-loan request letter/email to cover this short-term gap.
 
 Guidelines for the draft:
-1. Contextualize the Request: Identify the exact date ({crunch_day if crunch_day else 'the forecast date'}) the balance dips below zero and the estimated shortfall amount (${crunch_shortfall if crunch_shortfall else 'the shortfall amount'}) from the report.
-2. Explaining the Gap: Look at the patterns in the report (e.g., daily sales inflows, overheads, periodic payroll, rent, or supplier payments) to explain the temporary nature of this shortage. For example, explain that it is a brief timing mismatch (e.g., payroll occurring right before sales revenue recovers the balance).
-3. Loan Details: Request a reasonable round-up loan amount to provide a safe buffer (e.g., if the shortfall is around ${crunch_shortfall if crunch_shortfall else '1,897.56'}, request a loan of $2,000 or $2,500 to maintain liquidity).
-4. Tone: Highly professional, transparent, corporate, and creditworthy.
-5. Structure:
+1. Bank Placeholder: Use '[Bank Name]' as a placeholder for the lending institution throughout the letter. Do NOT hardcode 'DBS Bank' or any other specific bank.
+2. Contact/Details Placeholders: Use exactly '[Authorized Representative Name]', '[Title]', '[Company Name]', and '[Contact Information]' as placeholders for the user's details.
+3. Contextualize the Request & Fiscal Responsibility: Highlight the attached 7-day cash flow forecast as proof of fiscal responsibility. Identify the exact date ({crunch_day if crunch_day else 'the forecast date'}) the balance dips below zero and the estimated shortfall amount (${crunch_shortfall if crunch_shortfall else 'the shortfall amount'}) from the report.
+4. Explaining the Gap: Clearly explain the temporary liquidity gap caused by the timing mismatch between payroll/supplier outflows and daily sales inflows.
+5. Loan Details: Request a reasonable round-up loan amount to provide a safe buffer (e.g., if the shortfall is around ${crunch_shortfall if crunch_shortfall else '1,897.56'}, request a loan of $2,000 or $2,500 to maintain liquidity).
+6. Tone: Data-driven, highly professional, transparent, corporate, and creditworthy.
+7. Structure:
    - Clearly state the subject line at the top.
-   - Include standard placeholders at the top/bottom (e.g., [Date], [Company Name], [Authorized Representative Name], [Contact Information]) so it is ready for sending.
+   - Include standard placeholders at the top/bottom (e.g., [Date], [Bank Name], [Authorized Representative Name], [Title], [Company Name], [Contact Information]) so it is ready for sending.
    
 Output ONLY the drafted email/letter. Do not include conversational intros or outros, just print the draft.
 """
@@ -191,7 +200,7 @@ def main():
         print("=" * 80)
         print(f"Crunch detected on: {crunch_day or 'N/A'}")
         print(f"Shortfall amount:  ${crunch_shortfall or 'N/A'}")
-        print("Drafting DBS Bank Micro-Loan Request...")
+        print("Drafting Micro-Loan Request...")
         print("-" * 80)
         
         if args.mock:
